@@ -2,6 +2,7 @@ import React, { Component } from "react";
 
 export default class Page extends Component {
   render() {
+    const { calculate } = this.props;
     return (
       <div className={"page"}>
         <form id={"form"} className={"order"}>
@@ -25,6 +26,14 @@ export default class Page extends Component {
               />
             </span>
             <input placeholder="Ваше имя" />
+            <div className={"area"}>
+              <textarea
+                placeholder="Уведіть текст"
+                onChange={calculate}
+              ></textarea>
+              <div className="number-of-symbols"></div>
+            </div>
+            <input placeholder="Стислий коментар або покликання" />
           </div>
         </form>
       </div>
