@@ -3,6 +3,7 @@ import "../../reset.css";
 import "./App.css";
 import Header from "../header/header";
 import Page from "../page/page";
+import Footer from "../footer/footer";
 
 export default class App extends Component {
   render() {
@@ -10,6 +11,7 @@ export default class App extends Component {
       <div className={"general"}>
         <Header />
         <Page />
+        <Footer />
       </div>
     );
   }
