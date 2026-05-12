@@ -9,14 +9,30 @@ import moment from "moment";
 export default class App extends Component {
   calculateTime = (symbolsPerHour, text) => {
     let date = moment();
-    if (
-      date.get("day") === 6 ||
-      date.get("day") === 7 ||
-      date.get("hour") >= 18
-    ) {
-      date.add(1, "day").set("h", 10).add(1, "hour");
-    } else if (date.get("hour") < 10) {
-      date.set("h", 10).add(1, "hour");
+    let halfOfSymbols = symbolsPerHour / 2;
+    if (text.length <= symbolsPerHour) {
+      if (
+        date.get("day") === 6 ||
+        date.get("day") === 7 ||
+        date.get("hour") >= 18
+      ) {
+        date.add(1, "day").set("h", 10).add(1, "hour");
+      } else if (date.get("hour") < 10) {
+        date.set("h", 10).add(1, "hour");
+      }
+    } else {
+      if (date.get("hour") <= 10) {
+        date.set("h", 10);
+      }
+      for (let i = 0; i < Math.trunc(text.length / halfOfSymbols); i++) {
+        if (date.get("day") === 7) {
+          date.add(1, "day").set("hour", 10).add(30, "m");
+        } else if (date.get("hour") >= 18 && date.get("minute") >= 31) {
+          date.add(1, "day").set("hour", 10).add(30, "m");
+        } else {
+          date.add(30, "m");
+        }
+      }
     }
     return date;
   };
